@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- página principal -->
+  <url>
+    <loc>https://www.koin.com.br/</loc>
+    <lastmod>2025-10-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <!-- alternates (hreflang) -->
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://www.koin.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.koin.com.br/en/"/>
+    <!-- imagem -->
+    <image:image>
+      <image:loc>https://www.koin.com.br/images/logo-koin.png</image:loc>
+      <image:caption>Logo Koin</image:caption>
+    </image:image>
+  </url>
+
+  <!-- exemplo de produto / solução -->
+  <url>
+    <loc>https://www.koin.com.br/solucoes/pix-parcelado</loc>
+    <lastmod>2025-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

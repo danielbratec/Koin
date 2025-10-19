@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="https://example.com/koin/orders"
+           xmlns="https://example.com/koin/orders"
+           elementFormDefault="qualified">
+
+  <xs:element name="Order" type="OrderType"/>
+
+  <xs:complexType name="OrderType">
+    <xs:sequence>
+      <xs:element name="OrderId" type="xs:string"/>
+      <xs:element name="MerchantId" type="xs:string"/>
+      <xs:element name="CreatedAt" type="xs:dateTime"/>
+      <xs:element name="Buyer" type="BuyerType"/>
+      <xs:element name="Items" type="ItemsType"/>
+      <xs:element name="Amount" type="AmountType"/>
+      <xs:element name="Payment" type="PaymentType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="BuyerType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Email" type="xs:string"/>
+      <xs:element name="Document" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ItemsType">
+    <xs:sequence>
+      <xs:element name="Item" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SKU" type="xs:string"/>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="Quantity" type="xs:integer"/>
+            <xs:element name="UnitPrice" type="xs:decimal"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AmountType">
+    <xs:sequence>
+      <xs:element name="Currency" type="xs:string"/>
+      <xs:element name="Total" type="xs:decimal"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PaymentType">
+    <xs:sequence>
+      <xs:element name="Method" type="xs:string"/>
+      <xs:element name="Installments" type="xs:integer" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

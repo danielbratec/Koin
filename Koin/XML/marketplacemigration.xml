@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog generatedAt="2025-10-18T22:00:00-03:00">
+  <store>
+    <name>Koin Store</name>
+    <url>https://www.koin.com.br</url>
+  </store>
+
+  <product id="PROD-001">
+    <sku>PROD-001</sku>
+    <title>Solucao BNPL - Boleto Parcelado</title>
+    <description>Descrição completa do produto/serviço Koin BNPL.</description>
+    <category>Finance/Payments</category>
+    <price currency="BRL">0.00</price>
+    <availability>in_stock</availability>
+    <images>
+      <image>https://www.koin.com.br/assets/bnpl-hero.jpg</image>
+      <image>https://www.koin.com.br/assets/bnpl-2.jpg</image>
+    </images>
+    <attributes>
+      <attribute name="channels">web,mobile</attribute>
+      <attribute name="bnpl_supported">true</attribute>
+    </attributes>
+  </product>
+
+  <!-- produto com variação -->
+  <product id="PROD-002">
+    <sku>PROD-002</sku>
+    <title>Checkout Koin SDK</title>
+    <variants>
+      <variant sku="KOIN-SDK-WEB"><price currency="BRL">10.00</price></variant>
+      <variant sku="KOIN-SDK-IOS"><price currency="BRL">500.00</price></variant>
+    </variants>
+  </product>
+</catalog>

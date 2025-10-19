@@ -1,0 +1,46 @@
+# python 3
+import xml.etree.ElementTree as ET
+import json
+import requests
+
+# carregar XML de arquivo
+tree = ET.parse('order.xml')
+root = tree.getroot()
+
+def text(elem, tag):
+    t = elem.find(tag)
+    return t.text if t is not None else None
+
+order = {
+    "orderId": text(root, 'OrderId'),
+    "merchantId": text(root, 'MerchantId'),
+    "amount": {
+        "currency": text(root, 'Amount/Currency'),
+        "total": float(text(root, 'Amount/Total') or 0)
+    },
+    "buyer": {
+        "name": text(root, 'Buyer/Name'),
+        "email": text(root, 'Buyer/Email'),
+        "document": text(root, 'Buyer/Document')
+    },
+    "items":[]
+}
+
+for item in root.findall('Items/Item'):
+    order['items'].append({
+        "sku": text(item, 'SKU'),
+        "name": text(item, 'Name'),
+        "quantity": int(text(item, 'Quantity') or 0),
+        "unitPrice": float(text(item, 'UnitPrice') or 0)
+    })
+
+# enviar para Koin (exemplo de endpoint /orders — adapte conforme docs)
+KOIN_TOKEN = "SEU_BEARER_TOKEN_AQUI"
+url = "https://api-sandbox.koin.com.br/v1/payment/orders"  # exemplo
+headers = {
+    "Authorization": f"Bearer {KOIN_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+}
+resp = requests.post(url, headers=headers, data=json.dumps(order))
+print(resp.status_code, resp.text)

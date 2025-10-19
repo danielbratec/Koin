@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Allow: /
+
+Sitemap: https://www.bratec.corporation.com/sitemap.xml
+Host: https://www.bratec.corporation.com

@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nome do Site",
+  "url": "https://www.seusite.com",
+  "logo": "https://www.seusite.com/images/logo.png",
+  "sameAs": [
+    "https://www.facebook.com/seusite",
+    "https://twitter.com/seusite",
+    "https://www.linkedin.com/company/seusite"
+  ],
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "telephone": "+55-11-99999-9999",
+    "contactType": "customer service",
+    "areaServed": "BR",
+    "availableLanguage": ["Portuguese","English"]
+  }]
+}

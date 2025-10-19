@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/koin_db
+    username: postgres
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+koin:
+  api:
+    base: https://api-sandbox.koin.com.br/v1
+    key: ${KOIN_PRIVATE_KEY}
